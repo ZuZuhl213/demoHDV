@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Demo Control Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <header class="hero card">
+      <p class="eyebrow">microservices security demo</p>
+      <h1>Secure Demo Control Room</h1>
+      <p>
+        Run Auth, Orders, and Gateway flow from one screen. Login, inspect JWT,
+        test role-based access, and simulate rate limiting.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="card panel" id="auth-panel">
+        <h2>1) Login</h2>
+        <p class="muted">Try alice/admin or bob/viewer.</p>
+        <div class="quick-users">
+          <button class="ghost" data-user="alice">Use alice</button>
+          <button class="ghost" data-user="bob">Use bob</button>
+        </div>
+        <form id="login-form">
+          <label>
+            Username
+            <input id="username" type="text" value="alice" required />
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" value="1234" required />
+          </label>
+          <button type="submit">Login & Get JWT</button>
+        </form>
+      </section>
+
+      <section class="card panel" id="token-panel">
+        <h2>2) Token & User</h2>
+        <div class="token-meta">
+          <div><span>Username</span><strong id="meta-username">-</strong></div>
+          <div><span>Role</span><strong id="meta-role">-</strong></div>
+          <div><span>Expires</span><strong id="meta-exp">-</strong></div>
+        </div>
+        <label>
+          JWT Token
+          <textarea id="token" rows="5" placeholder="Token appears here..."></textarea>
+        </label>
+      </section>
+
+      <section class="card panel" id="orders-panel">
+        <h2>3) Orders API</h2>
+        <div class="actions">
+          <button id="btn-get-orders">GET /orders</button>
+          <button id="btn-delete-order" class="danger">DELETE /orders/1</button>
+        </div>
+        <pre id="orders-output" class="output">No request yet.</pre>
+      </section>
+
+      <section class="card panel" id="rate-panel">
+        <h2>4) Rate Limit Test</h2>
+        <p class="muted">Runs 15 requests to /orders and prints status codes.</p>
+        <button id="btn-rate-test">Run 15 requests</button>
+        <pre id="rate-output" class="output">No request yet.</pre>
+      </section>
+
+      <section class="card panel" id="log-panel">
+        <h2>Live Request Log</h2>
+        <pre id="app-log" class="output log">Ready.</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
